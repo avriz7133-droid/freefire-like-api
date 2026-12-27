@@ -354,8 +354,8 @@ class TokenStore:
         existing = self._tokens_by_uid.get(uid)
 
         if result.outcome == AuthOutcome.SUCCESS:
-            eff_region = result.region or acc_region
-            eff_cluster = result.cluster or self.ob.resolve_cluster_name(eff_region)
+            eff_region = acc_region or result.region
+            eff_cluster = acc_cluster or self.ob.resolve_cluster_name(eff_region)
             self._tokens_by_uid[uid] = {
                 "uid": uid,
                 "token": result.token,
